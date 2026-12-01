@@ -1,0 +1,80 @@
+<?php declare(strict_types=1);
+/**
+ * FILE: recover-owner.php.example  --  EMERGENCY: an owner who is locked out and cannot get a reset email
+ *
+ * PURPOSE
+ *   Makes ONE password-reset link for an existing, active OWNER account, without needing to be logged in or to receive email.
+ *   You prove it is you by typing the setup_code from config.php, which only someone with access to the server files knows.
+ *
+ * HOW TO USE (details in README, "If the only owner is locked out")
+ *   1. Copy this file to public_html/collab/recover.php (remove ".example" and put it in the app's web folder).
+ *   2. Open https://your-site/collab/recover.php, type the owner's email and your setup_code.
+ *   3. Open the link it shows (works once, 1 hour), choose a new password, log in.
+ *   4. After a link is made the script LOCKS itself (it will not make another until the lock file is removed) and tells you to DELETE recover.php BY HAND NOW.
+ *      (It used to delete itself mid-request; some hosts answer 404 when the running file disappears, so it no longer does.)
+ *
+ * WHAT IT CONNECTS TO
+ *   Same pieces as forgot.php: reset_create() (passwords.php), find_user_by_email(), the setup_code setting, throttling via login_attempts.
+ *   Never leave this file on the server. It is not part of the normal download for that reason.
+ */
+
+require __DIR__ . "/_boot.php";
+
+$code = (string)config("setup_code", "");
+$link = "";
+$error = "";
+$lock = (string)config("data_dir", PRIVATE_DIR . "/data") . "/recover.used";   // exists = already used once
+$locked = is_file($lock);
+
+if ($locked) {
+    $error = "This recovery page was already used. Delete recover.php from the server. To use it again, first delete data/recover.used.";
+} elseif (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
+    csrf_check();
+    $email = normalize_email(post_string("email"));
+
+    // Same slow-down as login: 8 wrong tries per email or 30 per address in 15 minutes.
+    if (login_blocked($email)) {
+        $error = "Too many attempts. Wait 15 minutes.";
+    } elseif ($code === "" || str_starts_with($code, "CHANGE-ME") || strlen($code) < 20 || !hash_equals($code, post_string("setup_code"))) {
+        record_failure($email);
+        $error = "That did not work.";
+    } else {
+        $user = find_user_by_email($email);
+
+        if ($user === null || (int)$user["disabled"] === 1 || $user["role"] !== "owner") {
+            record_failure($email);
+            $error = "That did not work.";
+        } else {
+            $link = public_link("reset.php?token=" . reset_create((int)$user["id"], (int)$user["id"], 3600));
+            // Lock the page for good (until someone deletes the lock file by hand).
+            @file_put_contents($lock, date("c") . "\n");
+        }
+    }
+}
+
+page_start("Recover owner access");
+show_error($error);
+
+if ($link !== "") {
+    ?>
+<p class="notice">Open this link, choose a new password, then log in. It works once and expires in 1 hour.</p>
+<p><input type="text" readonly value="<?= h($link) ?>" class="wide"></p>
+<p class="error">Now delete <code>recover.php</code> from the server. The page has locked itself and will not make another link.</p>
+    <?php
+} elseif (!$locked) {
+    ?>
+<p>For an owner who is locked out and cannot receive a reset email. You need the <code>setup_code</code> from config.php.</p>
+<form method="post" action="recover.php">
+    <?= csrf_field() ?>
+    <label>Owner's email
+        <input type="email" name="email" required autofocus>
+    </label>
+    <label>Setup code (from config.php)
+        <input type="password" name="setup_code" autocomplete="off" required>
+    </label>
+    <button type="submit">Make a reset link</button>
+</form>
+    <?php
+}
+
+page_end();

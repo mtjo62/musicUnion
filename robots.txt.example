@@ -1,0 +1,11 @@
+# musicUnion: robots.txt  (copy this file to the TOP of your website's public folder and rename it robots.txt)
+#
+# It must be reachable at https://yourdomain/robots.txt. A robots.txt inside the app's own folder is ignored by search engines.
+# It is a polite request that well-behaved crawlers follow; it does not lock anything (the login does that).
+# The app also sends "noindex" in every page and response, so even without this file it asks to stay out of search results.
+#
+# If this domain is used ONLY for musicUnion, keep the next line as it is.
+# If the domain also has a public website, delete it and use the folder line below instead (change /collab/ to where the app is installed).
+User-agent: *
+Disallow: /
+# Disallow: /collab/

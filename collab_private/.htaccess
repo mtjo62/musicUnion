@@ -1,0 +1,12 @@
+# FILE: collab_private/.htaccess  --  SECOND LOCK ON THE PRIVATE FOLDER
+# This folder should already be OUTSIDE the public web folder, so the web server never serves it.
+# If it ever ends up inside (a mistake on some hosts), this file makes Apache refuse every request here.
+# Two versions of the rule are given for newer (2.4) and older (2.2) Apache.
+# Defence in depth: this folder should be outside the web root, but if it is not, block it.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>

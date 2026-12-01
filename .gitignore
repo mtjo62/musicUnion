@@ -1,0 +1,22 @@
+# Your site's secrets and data: NEVER commit these.
+collab_private/config.php
+collab_private/data/
+collab_private/terms.html
+
+# The emergency recovery page is copied in only during an emergency, then deleted.
+public_html/collab/recover.php
+
+# Local files and scratch
+error.log
+*.sqlite
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+handoff_new.md
+tests/*.log
+
+# The owner's private working log (personal and operational detail) stays out of the repository.
+PROJECT_LOG.md

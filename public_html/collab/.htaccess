@@ -1,0 +1,24 @@
+# FILE: public_html/collab/.htaccess  --  WEB SERVER RULES FOR THIS FOLDER
+# (Apache reads this file automatically; it is not PHP.)
+# PURPOSE: stop the web server from listing folder contents or serving private-looking files.
+Options -Indexes
+
+# Block any file that starts with an underscore (like _boot.php) or ends in
+# .sqlite, .db, .log or .ini, even if one is ever placed here by mistake.
+# Two versions of the 'deny' rule are given so it works on both newer (2.4) and older (2.2) Apache.
+# Never serve helper files, databases or logs, even if one ends up in this folder
+<FilesMatch "^(_.*|.*\.(sqlite|db|log|ini))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# STEP 13c: keep search engines and archivers away from everything here, including style.css and the .js files (PHP pages and
+# audio already send this header themselves). Only works where Apache's mod_headers is on; harmless where it is not.
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex"
+</IfModule>

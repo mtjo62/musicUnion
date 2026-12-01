@@ -1,0 +1,31 @@
+
+/* STEP 13f (replaces the step 13e block): (1) the header name is a little bigger; (2) a wide gap between a destructive button and its Cancel
+   link so a thumb slip on a phone can't delete anything; (3) header / main / footer as a 3-row grid so the footer rests at the bottom of
+   the screen on short pages (header and footer take only their content's height, main gets the rest), with a centered footer;
+   (4) in a sideways-scrolling table the pinned first column wraps and clips its text instead of spilling into the scrolling columns. */
+.brand { font-size: 1.5rem; }
+
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 3rem; margin-top: .75rem; }
+.form-actions a { padding: .9rem .5rem; }
+
+.module-3-row-layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-height: 100vh; min-height: 100dvh; }
+.module-3-row-layout > main { width: 100%; }
+
+.site-footer {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 100rem;           /* match main's max-width above */
+  margin: 2rem auto 0;
+  padding: 1rem 1rem 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+}
+.site-footer p { margin: 0 0 .5rem; }
+.footer-links a { padding: 0 .75rem; }
+@media print { .site-footer { display: none; } }
+
+.table-wrapper th:first-child, .table-wrapper td:first-child { overflow: hidden; overflow-wrap: anywhere; }
