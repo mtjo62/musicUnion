@@ -72,6 +72,8 @@ Never share `config.php` or paste its contents into an email or a chat. It holds
 
 If the page says to set a setup code first, you have not changed the placeholder in `config.php` yet.
 
+**What you will see before setup, and that is normal.** Until you run `setup.php`, opening the app's address shows the login page ("Access is by invitation only"), because there are no accounts yet. The first visit also creates the `data` folder inside `collab_private` (the database and a `sessions` folder). Even a failed login does this. It does not stop setup from working.
+
 ---
 
 ## 6. Try it yourself first
