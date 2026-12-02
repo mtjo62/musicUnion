@@ -34,6 +34,9 @@ page_start("About musicUnion", current_user());
 <h2>How it is built</h2>
 <p>musicUnion is plain PHP and SQLite with no third-party code libraries, made to run on ordinary shared web hosting. Audio and data are stored outside the public web folder, and every page checks that you belong to the project before showing it.</p>
 
+<h2>Source code</h2>
+<p>musicUnion is free software under the GNU Affero General Public License, version 3 or later. The source code is at <a href="https://github.com/mtjo62/musicUnion" rel="noopener">github.com/mtjo62/musicUnion</a>.</p>
+
 <h2>Acknowledgements</h2>
 <ul>
     <li>Designed and directed by its author, shadetreeCoder, a home musician, step by step and tested on real hosting.</li>
