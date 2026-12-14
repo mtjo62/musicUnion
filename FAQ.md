@@ -76,7 +76,7 @@ Email is not set up, or `base_url` is missing from `config.php`. Both are needed
 ## Running it
 
 **Which hosting works?**
-Ordinary PHP shared hosting with PHP 8.1 or newer, `pdo_sqlite` and `mbstring`, and HTTPS. It was built and tested on Apache-style hosting with a DirectAdmin control panel. It was developed and tested on PHP 8.3; the code uses nothing newer than 8.1, but 8.1 itself has not been run. On nginx, `.htaccess` files are ignored, so keep `collab_private` outside the public folder (the recommended layout) and ask your host about blocking direct access inside the app folder.
+Ordinary PHP shared hosting with PHP 8.1 or newer, `pdo_sqlite` and `mbstring`, and HTTPS. It was built and tested on Apache-style hosting with a DirectAdmin control panel. It was developed and tested on PHP 8.3 and has also run without errors on PHP 8.5.12; the code uses nothing newer than 8.1, but 8.1 itself has not been run. On nginx, `.htaccess` files are ignored, so keep `collab_private` outside the public folder (the recommended layout) and ask your host about blocking direct access inside the app folder.
 
 **How do I back up?**
 Copy the whole `collab_private/data/` folder (database and audio together) before every update and now and then. To keep a finished project, use its **Download project archive** button.

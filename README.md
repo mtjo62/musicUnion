@@ -41,7 +41,7 @@ What each step added (the UPGRADING-stepN.md files have the details):
 
 ## Requirements
 
-- PHP 8.1 or newer (built for 8.2), with the `pdo_sqlite` and `mbstring` extensions
+- PHP 8.1 or newer, with the `pdo_sqlite` and `mbstring` extensions. Developed and tested on PHP 8.3, and run without errors on PHP 8.5.12; 8.1 itself has not been run
   (email also uses `openssl`, which almost every host has)
 - HTTPS on the live site (cookies are marked secure)
 
