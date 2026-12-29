@@ -33,7 +33,7 @@ The author is a home musician, not a professional programmer, and the app had to
 - Password-reset emails are built only from the configured `base_url`, never from the request's Host header (found in the security review, step 15). The forgot-password page gives the same answer for every address and sends mail after the page is delivered.
 - Audio and lyrics are served only to members of the project; files sit outside the web folder under random names, and their real type is checked by content.
 - Roles: an owner runs the site; a project's creator is its manager. Approvals, locks and owner changes are append-only records, checked on the server.
-- The private folder lives outside the web root; `.htaccess` files are a second lock on Apache-style hosts.
+- The private folder lives outside the web root; `.htaccess` files are a second lock on Apache-style hosts. nginx ignores them: a test with the folder inside the web root on nginx let the database and audio be downloaded, so the layout is the real protection and the docs say so.
 - An emergency recovery page for a locked-out sole owner ships as a template outside the running app. It needs the `setup_code` from `config.php`, makes one reset link, locks itself, and must be deleted by hand.
 
 ## Feature decisions, by area

@@ -44,7 +44,7 @@ Your host gives you a folder visitors can reach, usually called `public_html` (s
 
 Why the split: the database, the audio files and your passwords live in `collab_private`. Because it sits outside the public folder, the web server cannot serve it to anyone.
 
-**If your host will not let you create a folder beside `public_html`**, put `collab_private` inside `public_html` as a fallback. Its `.htaccess` file then blocks all web access on Apache-style hosts. This is weaker, so after setup, check that `https://your-site/collab_private/config.php` shows an error page and not a blank page or a download. You would also need to edit the `PRIVATE_DIR` line in `public_html/collab/_boot.php` to point at the new location.
+**If your host will not let you create a folder beside `public_html`**, put `collab_private` inside `public_html` as a fallback. Its `.htaccess` file then blocks all web access on Apache-style hosts (Apache and LiteSpeed). This is weaker, and on a host that runs **nginx** it does not work at all: nginx ignores `.htaccess` files, so the database and the audio files can be downloaded by anyone who knows the address. After setup, check that `https://your-site/collab_private/data/app.sqlite` shows an error page and does not offer a download. If it does offer a download, take `collab_private` out of the public folder, or ask your host to block that folder (see "If your host runs nginx" below). You would also need to edit the `PRIVATE_DIR` line in `public_html/collab/_boot.php` to point at the new location.
 
 ---
 
@@ -125,14 +125,27 @@ Deliveries can be slow or deferred for a while on a brand-new domain, especially
 ## 10. Security checklist
 
 - [ ] `setup.php` is deleted.
-- [ ] `https://your-site/collab_private/config.php` shows an error, not a blank page or a download.
+- [ ] `https://your-site/collab_private/data/app.sqlite` shows an error and does not offer a download. (With the recommended layout this address simply does not exist.)
+- [ ] `https://your-site/collab_private/config.php` shows an error or a blank page, never your settings. (A blank page is acceptable: PHP ran the file and did not show it. The database address above is the check that matters.)
 - [ ] `https://your-site/collab/_boot.php` shows an error or nothing (it must not show code).
 - [ ] The site loads over `https://`.
 - [ ] `setup_code` is 20+ characters and stored somewhere safe.
 - [ ] Your owner password is a good one, kept in a password manager.
 - [ ] You have thought about a **second owner** (People page, "Make owner") so one forgotten password can't lock everyone out.
 
-The `.htaccess` files that ship with the app work on Apache-style hosts. If your host runs nginx, `.htaccess` files are ignored. The private data is safe anyway as long as `collab_private` is outside the public folder, but ask your host about blocking direct access to files in the app folder, and check the two addresses above.
+### If your host runs nginx
+
+The `.htaccess` files that ship with the app work on Apache-style hosts. nginx ignores them. The private data is safe on nginx only when `collab_private` is **outside** the public folder, because then no web address reaches it.
+
+This was tested on an nginx server with `collab_private` placed inside the public folder: the database (`app.sqlite`) and an audio file were offered as downloads. PHP files such as `config.php` only showed a blank page, because nginx runs them and does not display them. So the layout is the real protection, not the `.htaccess` files.
+
+If you cannot move the folder, the host's nginx configuration needs a rule that blocks it, for example:
+
+```
+location ^~ /collab_private/ { return 404; }
+```
+
+On shared hosting you usually cannot edit that file yourself, so ask your host to add it (adjust the path if your folder is in a subfolder). Then check the addresses above again.
 
 ---
 

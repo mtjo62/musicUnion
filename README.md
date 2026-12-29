@@ -73,8 +73,10 @@ What each step added (the UPGRADING-stepN.md files have the details):
 ```
 
 If your host does not let you create a folder next to `public_html`, put `collab_private` inside it and
-rely on its `.htaccess`. That is a weaker setup, so check that `https://yoursite/collab_private/config.php`
-returns an error.
+rely on its `.htaccess`. That is a weaker setup, and it does not work on nginx (which ignores `.htaccess`):
+there the database and audio files can be downloaded. Check that
+`https://yoursite/collab_private/data/app.sqlite` returns an error and never offers a download. See
+`INSTALL.md`, "If your host runs nginx".
 
 ## Setup
 
